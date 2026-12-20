@@ -2,7 +2,7 @@
 import { LucideShoppingCart, ShoppingBag, ShoppingCart, Star } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { localBaseUrl, apiUrl, adminToken } from "../common/http";
+import { localBaseUrl, apiUrl } from "../common/http";
 import { useCart } from "../contexts/CartContext";
 
 interface Product {
@@ -35,7 +35,7 @@ export default function FeaturedProducts() {
   const fetchProducts = async () => {
     try {
       const res = await fetch(`${apiUrl}/products`, {
-        headers: { Authorization: `Bearer ${adminToken()}` },
+        headers: { Accept: 'application/json' },
       });
       const data = await res.json();
       console.log(data);
