@@ -1,13 +1,11 @@
-// export const apiUrl = 'http://127.0.0.1:8000/api'
-export const apiUrl = 'https://ecommerce.softnovait.com/api'
+// Backend base URL, set NEXT_PUBLIC_LARAVEL_URL in .env.local (see .env.example)
+export const localBaseUrl = (process.env.NEXT_PUBLIC_LARAVEL_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+export const apiUrl = `${localBaseUrl}/api`
 
-// export const localBaseUrl = 'http://127.0.0.1:8000'
-export const localBaseUrl = 'https://ecommerce.softnovait.com'
-
-export const adminToken = () => {
-    // const data = JSON.parse(localStorage.getItem('adminInfo'))
-    const data = "2|r6EQ0b7ZJsjcXddVjdVB8WYFSZNfX8RUb3DjzYZwfacb73b7";
-    return data;
+// Token saved by the admin login page (app/admin/login/page.tsx)
+export const adminToken = (): string => {
+    if (typeof window === 'undefined') return '';
+    return localStorage.getItem('adminToken') || '';
 }
 
 
